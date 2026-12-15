@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d0c" id="metaTheme">
+<title>Meu Controle</title>
+<link rel="manifest" id="mf">
+<style>
+:root{
+  --bg:#0b0d0c;
+  --surface:#121614;
+  --surface-2:#171c19;
+  --surface-3:#1d2420;
+  --ln:rgba(255,255,255,.075);
+  --ln-strong:rgba(255,255,255,.14);
+  --tx:#f2f6f4;
+  --mu:#8f9c94;
+  --g:#a855f7;
+  --g2:#7e22ce;
+  --gl:rgba(168,85,247,.26);
+  --gsoft:rgba(168,85,247,.12);
+  --rd:#ff6b6b;
+  --bl:#4fc3f7;
+  --am:#ffd54f;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.2,1.25,.38,1);
+  --spd:1;
+  --pad-card:18px;
+  --rad:22px;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100vh;overflow-x:hidden}
+body{
+  background:radial-gradient(ellipse 90% 42% at 50% -6%,var(--gsoft),transparent 62%),var(--bg);
+  color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+  padding-bottom:104px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body.compact{--pad-card:14px;--rad:18px}
+body.no-anim *,body.no-anim *::before,body.no-anim *::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+}
+
+header{
+  padding:calc(22px + env(safe-area-inset-top)) 20px 10px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
+}
+h1{margin:0;font-size:25px;font-weight:800;letter-spacing:-.025em}
+h1 span{color:var(--g);transition:color .2s var(--ease)}
+#frase,.mu,small{color:var(--mu);font-size:13.5px}
+#frase{margin-top:4px;line-height:1.35}
+small{display:block;margin-top:3px}
+.hdr-badge{
+  background:var(--surface-2);border:1px solid var(--ln);color:var(--tx);
+  border-radius:99px;padding:6px 11px;font-size:11.5px;font-weight:700;
+  white-space:nowrap;flex:none;
+}
+.hdr-badge b{color:var(--g)}
+
+main{padding:8px 16px 12px}
+
+@keyframes su{
+  from{opacity:0;transform:translate3d(0,10px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes pulseOnce{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.06)}
+  100%{transform:scale(1)}
+}
+@keyframes ond{
+  to{transform:translate3d(25%,0,0)}
+}
+@keyframes cai{
+  0%{opacity:1;transform:translate3d(0,-24px,0) scale(.75)}
+  75%{opacity:1}
+  100%{opacity:0;transform:translate3d(0,52px,0) scale(1.04)}
+}
+@keyframes ch{
+  0%{opacity:1;transform:translate3d(0,-10px,0) rotate(0deg)}
+  100%{opacity:0;transform:translate3d(0,104vh,0) rotate(640deg)}
+}
+
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.024),transparent 42%),var(--surface);
+  border:1px solid var(--ln);
+  border-radius:var(--rad);
+  padding:var(--pad-card);
+  margin-bottom:14px;
+  box-shadow:0 10px 28px rgba(0,0,0,.32);
+  animation:su calc(.22s * var(--spd)) var(--ease) both;
+  will-change:transform,opacity;
+}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.card-head h2{margin:0}
+h2{margin:0 0 12px;font-size:11.5px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.1em}
+h3{margin:0 0 12px;font-size:18px;letter-spacing:-.015em}
+
+input,textarea,select{
+  width:100%;
+  background:#0d100e;
+  border:1px solid var(--ln);
+  color:var(--tx);
+  border-radius:15px;
+  padding:13px 14px;
+  font-size:15.5px;
+  margin-bottom:10px;
+  font-family:inherit;
+  transition:border-color .16s var(--ease),box-shadow .16s var(--ease),background-color .16s var(--ease);
+}
+input:focus,textarea:focus,select:focus{
+  outline:none;border-color:var(--g);background:#101412;
+  box-shadow:0 0 0 3px var(--gl);
+}
+textarea{min-height:104px;resize:vertical;line-height:1.45}
+
+button{
+  background:linear-gradient(135deg,var(--g),var(--g2));
+  color:#fff;
+  border:0;
+  border-radius:15px;
+  padding:13px 16px;
+  font-size:14.5px;
+  font-weight:800;
+  width:100%;
+  cursor:pointer;
+  box-shadow:0 4px 16px var(--gl);
+  transition:transform .12s var(--spring),filter .14s var(--ease),background-color .14s var(--ease);
+  will-change:transform;
+}
+button:hover{filter:brightness(1.06)}
+button:active{transform:scale(.965)}
+button.sec{
+  background:var(--surface-2);color:var(--tx);
+  border:1px solid var(--ln);box-shadow:none;
+}
+button.sec:hover{border-color:var(--ln-strong);background:var(--surface-3)}
+button.peq{padding:8px 12px;font-size:12.5px;width:auto;border-radius:12px}
+
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.item{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  padding:13px 0;border-bottom:1px solid var(--ln);
+  animation:su calc(.18s * var(--spd)) var(--ease) both;
+}
+.item:last-child{border-bottom:0;padding-bottom:2px}
+.x{background:none;color:var(--rd);width:auto;padding:4px 8px;font-size:20px;line-height:1;box-shadow:none;flex:none}
+.big{font-size:36px;font-weight:800;color:var(--g);line-height:1.1;letter-spacing:-.02em;display:inline-block}
+.pulo{animation:pulseOnce .28s var(--spring)}
+
+.bar{height:11px;background:#0d100e;border:1px solid var(--ln);border-radius:99px;overflow:hidden;margin:12px 0;position:relative}
+.bar>div{
+  height:100%;width:100%;transform:scaleX(0);transform-origin:left center;
+  background:linear-gradient(90deg,var(--g2),var(--g));
+  transition:transform calc(.42s * var(--spd)) var(--ease);
+  will-change:transform;
+}
+.vazio{color:var(--mu);text-align:center;padding:18px 10px;font-size:13.5px}
+.up{color:var(--rd)}.dn{color:var(--g)}
+
+.aba{display:none}
+.aba.on{display:block;animation:su calc(.2s * var(--spd)) var(--ease) both}
+
+nav{
+  position:fixed;bottom:0;left:0;right:0;display:flex;
+  background:rgba(11,13,12,.92);backdrop-filter:blur(20px) saturate(140%);
+  border-top:1px solid var(--ln);
+  padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:20;
+}
+nav button{
+  background:none;color:var(--mu);border-radius:12px;font-size:9.5px;font-weight:700;
+  padding:7px 1px;flex:1;min-width:0;box-shadow:none;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:color .14s var(--ease),background-color .14s var(--ease);
+}
+nav button:hover{filter:none;background:rgba(255,255,255,.03)}
+nav button:active{transform:scale(.94)}
+nav button span{
+  display:block;font-size:18px;margin-bottom:2px;
+  transition:transform .22s var(--spring);will-change:transform;
+}
+nav button.on{color:var(--g);background:var(--gsoft)}
+nav button.on span{transform:translate3d(0,-2px,0) scale(1.12)}
+
+.cw{display:flex;align-items:center;gap:18px}
+.copo{
+  position:relative;width:72px;height:102px;border:2.5px solid var(--bl);
+  border-top:0;border-radius:6px 6px 22px 22px;overflow:hidden;
+  background:#0d100e;flex:none;box-shadow:inset 0 -8px 18px rgba(79,195,247,.12);
+}
+.nivel{
+  position:absolute;left:0;right:0;bottom:0;height:100%;
+  transform:translate3d(0,100%,0);
+  background:linear-gradient(#5fd0ff,#1e88c9);
+  transition:transform calc(.5s * var(--spd)) var(--ease);
+  will-change:transform;
+}
+.nivel::before{
+  content:"";position:absolute;left:-50%;width:200%;height:14px;top:-9px;
+  background:rgba(95,208,255,.55);border-radius:45%;
+  animation:ond 2.6s linear infinite;will-change:transform;
+}
+
+.gota{position:fixed;font-size:24px;pointer-events:none;z-index:50;animation:cai .65s var(--ease) forwards;will-change:transform,opacity}
+.conf{position:fixed;top:-12px;width:9px;height:13px;border-radius:2px;pointer-events:none;z-index:60;animation:ch 1.45s ease-in forwards;will-change:transform,opacity}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;width:auto;background:var(--surface-2);color:var(--mu);
+  border:1px solid var(--ln);border-radius:99px;padding:8px 14px;
+  font-size:12.5px;font-weight:700;box-shadow:none;
+  transition:background-color .14s var(--ease),color .14s var(--ease),transform .14s var(--spring),border-color .14s var(--ease);
+}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g);box-shadow:0 3px 12px var(--gl)}
+
+.exc{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}
+.exc:last-child{border-bottom:0}
+.art{
+  width:76px;height:76px;flex:none;background:#0d100e;border-radius:16px;
+  border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.art svg{width:66px;height:66px}
+.art.sm{width:54px;height:54px;border-radius:13px}.art.sm svg{width:46px;height:46px}
+.art.xs{width:40px;height:40px;border-radius:11px}.art.xs svg{width:34px;height:34px}
+.ei{flex:1;min-width:0}.ei b{display:block;font-size:15px}.ei small{margin:4px 0 8px;line-height:1.38}
+
+.tag{
+  display:inline-block;background:var(--gsoft);color:var(--g);
+  border-radius:8px;padding:3px 8px;font-size:11px;font-weight:700;
+}
+.tag.meta{background:rgba(79,195,247,.12);color:var(--bl);margin-left:4px}
+.tag.lvl{background:rgba(255,213,79,.12);color:var(--am);margin-left:4px}
+
+.tema-card{
+  border:1px solid var(--ln);background:var(--surface-2);border-radius:18px;
+  padding:15px;margin-bottom:12px;
+  transition:border-color .16s var(--ease),transform .16s var(--spring);
+}
+.tema-card:last-child{margin-bottom:0}
+.tema-card:hover{border-color:var(--ln-strong);transform:translate3d(0,-1px,0)}
+.tema-desc{color:var(--mu);font-size:13px;margin:8px 0 10px;line-height:1.42}
+
+.mini-strip{
+  display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;
+  scrollbar-width:none;
+}
+.mini-strip::-webkit-scrollbar{display:none}
+.mini-pill{
+  flex:none;display:flex;align-items:center;gap:8px;
+  background:#0f1311;border:1px solid var(--ln);border-radius:12px;
+  padding:5px 10px 5px 5px;font-size:12px;
+}
+.mini-pill b{display:block;font-size:12px;white-space:nowrap}
+.mini-pill span{color:var(--mu);font-size:11px}
+
+.tb{border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px;background:var(--surface-2)}
+.sr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sr .n{flex:0 0 24px;text-align:center;color:var(--mu);font-weight:800}
+.sr input{flex:1;min-width:0;margin:0;padding:11px;text-align:center}
+.sr small{margin:0;flex:1;text-align:center}
+.ok{
+  flex:0 0 44px;width:44px;padding:11px 0;background:var(--surface-2);
+  color:var(--mu);border:1px solid var(--ln);box-shadow:none;
+  transition:background-color .14s var(--ease),color .14s var(--ease),transform .18s var(--spring);
+}
+.ok.feito{background:var(--g);color:#fff;border-color:var(--g);transform:scale(1.04)}
+
+.guide-item{
+  border:1px solid var(--ln);background:var(--surface-2);border-radius:15px;
+  margin-bottom:9px;overflow:hidden;transition:border-color .15s var(--ease);
+}
+.guide-item:last-child{margin-bottom:0}
+.guide-item.open{border-color:var(--g)}
+.guide-q{
+  width:100%;background:none;color:var(--tx);box-shadow:none;border-radius:0;
+  padding:14px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:13.8px;font-weight:700;
+}
+.guide-q:hover{filter:none;background:rgba(255,255,255,.02)}
+.guide-q .arr{color:var(--g);transition:transform .2s var(--ease);font-size:16px;flex:none}
+.guide-item.open .guide-q .arr{transform:rotate(180deg)}
+.guide-a{
+  display:none;padding:0 14px 14px;color:var(--mu);font-size:13.5px;line-height:1.55;
+  border-top:1px solid var(--ln);
+}
+.guide-item.open .guide-a{display:block;animation:su .18s var(--ease) both}
+.guide-a ul{margin:8px 0 0;padding-left:18px}
+.guide-a li{margin-bottom:5px}
+
+/* Notas com data e hora */
+.nota-card{
+  border:1px solid var(--ln);background:var(--surface-2);border-radius:16px;
+  padding:13px 14px;margin-bottom:10px;
+  animation:su calc(.18s * var(--spd)) var(--ease) both;
+}
+.nota-card:last-child{margin-bottom:0}
+.nota-meta{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-bottom:6px;
+}
+.nota-dt{
+  font-size:11.5px;font-weight:700;color:var(--g);
+  background:var(--gsoft);padding:3px 9px;border-radius:8px;
+}
+.nota-txt{font-size:14px;line-height:1.5;color:var(--tx);white-space:pre-wrap;word-break:break-word}
+
+/* Fotos de evolução */
+.foto-drop{
+  border:1.5px dashed var(--ln-strong);background:var(--surface-2);
+  border-radius:18px;padding:18px 14px;text-align:center;margin-bottom:12px;
+  transition:border-color .16s var(--ease),background-color .16s var(--ease);
+}
+.foto-drop:hover{border-color:var(--g);background:var(--gsoft)}
+.foto-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:11px;
+}
+.foto-item{
+  border:1px solid var(--ln);background:var(--surface-2);border-radius:16px;
+  overflow:hidden;animation:su calc(.2s * var(--spd)) var(--ease) both;
+}
+.foto-thumb{
+  width:100%;aspect-ratio:3/4;object-fit:cover;display:block;
+  background:#0d100e;cursor:pointer;
+}
+.foto-info{padding:10px}
+.foto-dt{font-size:11.5px;font-weight:800;color:var(--g)}
+.foto-leg{font-size:12.5px;color:var(--tx);margin-top:4px;line-height:1.35;word-break:break-word}
+.foto-rodape{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px}
+
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.swatch{
+  display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:13px;
+  background:var(--surface-2);border:1px solid var(--ln);color:var(--tx);font-size:13px;
+  box-shadow:none;justify-content:flex-start;
+}
+.swatch.on{border-color:var(--g);background:var(--gsoft)}
+.swatch i{width:16px;height:16px;border-radius:50%;display:inline-block;flex:none}
+
+.modal{
+  position:fixed;inset:0;background:rgba(0,0,0,0);z-index:40;
+  display:none;align-items:flex-end;
+  transition:background-color .2s var(--ease);
+}
+.modal.on{display:flex;background:rgba(0,0,0,.76);backdrop-filter:blur(6px)}
+.modal>div{
+  background:var(--surface);width:100%;max-height:90vh;overflow:auto;
+  border-radius:24px 24px 0 0;padding:20px;border-top:1px solid var(--ln-strong);
+  transform:translate3d(0,100%,0);transition:transform .26s var(--ease);
+  will-change:transform;
+}
+.modal.on>div{transform:translate3d(0,0,0)}
+
+.timer{font-size:34px;font-weight:800;text-align:center;color:var(--g);margin:8px 0}
+.ck{
+  display:flex;align-items:center;gap:10px;padding:8px 10px;
+  border-radius:12px;border:1px solid var(--ln);background:var(--surface-2);margin-bottom:8px;
+}
+.ck input{width:auto;margin:0;accent-color:var(--g)}
+.search-box{margin-bottom:10px;padding:11px 14px;font-size:14px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Meu <span>Controle</span></h1>
+    <div id="frase"></div>
+  </div>
+  <div class="hdr-badge" id="hdrStatus"><b>120Hz</b> · Clean</div>
+</header>
+
+<main>
+  <!-- INÍCIO -->
+  <section class="aba on" id="a-inicio">
+    <div class="card">
+      <h2>Água hoje</h2>
+      <div class="cw">
+        <div class="copo"><div class="nivel" id="nv"></div></div>
+        <div style="flex:1">
+          <div class="big" id="aT">0,00 L</div>
+          <div class="bar"><div id="aB"></div></div>
+          <div class="mu" id="aM"></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="sec" data-agua="0.25">+0,25 L</button>
+        <button class="sec" data-agua="0.5">+0,5 L</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="card"><h2>Refeições hoje</h2><div class="big" id="rR">0</div></div>
+      <div class="card"><h2>Treinos hoje</h2><div class="big" id="rT">0</div></div>
+    </div>
+    <div class="row">
+      <div class="card"><h2>Peso</h2><div class="big" id="rP">--</div><div class="mu" id="rPM"></div></div>
+      <div class="card"><h2>Fotos</h2><div class="big" id="rF">0</div><div class="mu" id="rFM"></div></div>
+    </div>
+  </section>
+
+  <!-- COMIDA -->
+  <section class="aba" id="a-comida">
+    <div class="card">
+      <h2>Nova refeição</h2>
+      <select id="rt">
+        <option>Café da manhã</option>
+        <option>Lanche da manhã</option>
+        <option>Almoço</option>
+        <option>Lanche da tarde</option>
+        <option>Jantar</option>
+        <option>Ceia</option>
+      </select>
+      <textarea id="rx" style="min-height:80px" placeholder="O que você comeu?"></textarea>
+      <button data-act="addRef">Salvar refeição</button>
+    </div>
+    <div class="card"><h2>Hoje</h2><div id="lr"></div></div>
+    <div class="card"><h2>Guia de Nutrição</h2><div id="guiaComida"></div></div>
+  </section>
+
+  <!-- ÁGUA -->
+  <section class="aba" id="a-agua">
+    <div class="card">
+      <h2>Beber água</h2>
+      <div class="big" id="aT2" style="margin-bottom:12px">0,00 L</div>
+      <div class="row">
+        <button class="sec" data-agua="0.25">+0,25 L</button>
+        <button class="sec" data-agua="0.5">+0,5 L</button>
+        <button class="sec" data-agua="1">+1 L</button>
+      </div>
+      <div style="height:10px"></div>
+      <div class="row">
+        <input id="aO" type="number" step="0.05" placeholder="Outro valor (L)">
+        <button style="flex:0 0 40%" data-act="aguaO">Somar</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Meta diária (litros)</h2>
+      <div class="row">
+        <input id="mA" type="number" step="0.1" placeholder="Ex: 3">
+        <button style="flex:0 0 40%" class="sec" data-act="mA">Salvar</button>
+      </div>
+    </div>
+    <div class="card"><h2>Registros de hoje</h2><div id="la"></div></div>
+  </section>
+
+  <!-- TREINO -->
+  <section class="aba" id="a-treino">
+    <div class="card"><h2>Treino de hoje</h2><div id="ses"></div></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Treinos montados & Guias</h2>
+        <button class="sec peq" data-act="novoT">+ Criar treino</button>
+      </div>
+      <div class="chips" id="tfl"></div>
+      <div id="temasLib"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Meus treinos salvos</h2>
+        <button class="sec peq" data-act="novoT">+ Novo</button>
+      </div>
+      <div id="mt"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Biblioteca de exercícios</h2>
+        <button class="sec peq" data-act="novoExModal">+ Novo exercício</button>
+      </div>
+      <input id="buscaEx" class="search-box" type="search" placeholder="Buscar exercício ou músculo...">
+      <div class="chips" id="fl"></div>
+      <div id="lib"></div>
+    </div>
+
+    <div class="card"><h2>Guia de Execução & Evolução</h2><div id="guiaTreino"></div></div>
+    <div class="card"><h2>Histórico</h2><div id="hi"></div></div>
+  </section>
+
+  <!-- PESO -->
+  <section class="aba" id="a-peso">
+    <div class="card">
+      <h2>Nova pesagem</h2>
+      <input id="pI" type="number" step="0.1" placeholder="Peso (kg)">
+      <button data-act="addPeso">Salvar peso</button>
+    </div>
+    <div class="card">
+      <h2>Minha meta (kg)</h2>
+      <div class="row">
+        <input id="mP" type="number" step="0.1" placeholder="Ex: 75">
+        <button style="flex:0 0 40%" class="sec" data-act="mP">Salvar</button>
+      </div>
+      <div class="mu" id="fM"></div>
+    </div>
+    <div class="card"><h2>Histórico</h2><div id="lp"></div></div>
+  </section>
+
+  <!-- FOTOS -->
+  <section class="aba" id="a-fotos">
+    <div class="card">
+      <h2>Nova foto de evolução</h2>
+      <div class="foto-drop">
+        <div style="font-size:28px;margin-bottom:6px">📸</div>
+        <div style="font-weight:700;font-size:14.5px">Enviar foto do corpo</div>
+        <small style="margin:4px 0 12px">Salva automaticamente a data e a hora exata do envio</small>
+        <input type="file" id="fotoInput" accept="image/*" capture="environment" style="display:none">
+        <button type="button" data-act="escolherFoto">Escolher ou tirar foto</button>
+      </div>
+      <input id="fotoNota" placeholder="Observação opcional (ex: pós-treino, jejum, 78,4 kg)">
+      <div class="mu" id="fotoStatus"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Linha do tempo de fotos</h2>
+        <span class="mu" id="fotoQtd">0 fotos</span>
+      </div>
+      <div id="fotoGrid" class="foto-grid"></div>
+    </div>
+  </section>
+
+  <!-- NOTAS & GUIA -->
+  <section class="aba" id="a-notas">
+    <div class="card">
+      <h2>Nova nota de evolução</h2>
+      <textarea id="notaTexto" placeholder="Anote como está seu corpo, energia, medidas, treinos ou dieta..."></textarea>
+      <button data-act="addNota">Salvar nota com data e hora</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Histórico de notas</h2>
+        <span class="mu" id="notaQtd">0 notas</span>
+      </div>
+      <div id="listaNotas"></div>
+    </div>
+
+    <div class="card">
+      <h2>Guia Completo (Dieta, Rotina & Recuperação)</h2>
+      <div id="guiaGeral"></div>
+    </div>
+  </section>
+
+  <!-- VISUAL -->
+  <section class="aba" id="a-config">
+    <div class="card">
+      <h2>Cor principal do app</h2>
+      <div class="swatches" id="swatchList"></div>
+      <div class="mu">Muda botões, gráficos, animações e detalhes em todo o aplicativo.</div>
+    </div>
+
+    <div class="card">
+      <h2>Animações & Fluidez (120Hz)</h2>
+      <label class="mu" style="display:block;margin-bottom:6px">Velocidade das animações</label>
+      <select id="cfgAnim">
+        <option value="0.72">120Hz ultra responsivo</option>
+        <option value="1">Fluido padrão</option>
+        <option value="1.3">Suave / Relaxado</option>
+        <option value="0">Desativadas</option>
+      </select>
+
+      <label class="mu" style="display:block;margin-bottom:6px">Espaçamento dos cartões</label>
+      <select id="cfgDens">
+        <option value="normal">Clean confortável</option>
+        <option value="compact">Compacto</option>
+      </select>
+
+      <label class="mu" style="display:block;margin-bottom:6px">Tempo padrão do descanso</label>
+      <select id="cfgRest">
+        <option value="45">45 segundos</option>
+        <option value="60">60 segundos</option>
+        <option value="90">90 segundos</option>
+        <option value="120">2 minutos</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2>Identidade</h2>
+      <input id="cfgNome" placeholder="Seu nome ou apelido">
+      <input id="cfgFrase" placeholder="Frase fixa no topo (deixe vazio para automático)">
+      <button data-act="salvaCfg">Salvar preferências</button>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="md"><div id="mc"></div></div>
+
+<nav>
+  <button class="on" data-aba="inicio"><span>🏠</span>Início</button>
+  <button data-aba="comida"><span>🍽️</span>Comida</button>
+  <button data-aba="agua"><span>💧</span>Água</button>
+  <button data-aba="treino"><span>🏋️</span>Treino</button>
+  <button data-aba="peso"><span>⚖️</span>Peso</button>
+  <button data-aba="fotos"><span>📸</span>Fotos</button>
+  <button data-aba="notas"><span>📝</span>Notas</button>
+  <button data-aba="config"><span>🎨</span>Visual</button>
+</nav>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const L = (k, d) => {
+    try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }
+    catch (e) { return d; }
+  };
+  const S = (k, v) => {
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch (e) { return false; }
+  };
+  const pad = n => String(n).padStart(2, "0");
+  const hoje = () => {
+    const d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  };
+  const hora = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  const dataHoraAtual = () => {
+    const d = new Date();
+    return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} às ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  };
+  const fd = s => (s && s.length >= 10) ? s.slice(8, 10) + "/" + s.slice(5, 7) : "--/--";
+  const lt = n => Number(n || 0).toFixed(2).replace(".", ",") + " L";
+  const kg = n => Number(n || 0).toFixed(1).replace(".", ",") + " kg";
+  const esc = s => String(s == null ? "" : s).replace(/[&<>'"]/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
+  }[c]));
+  const vz = t => `<div class="vazio">${t}</div>`;
+  const frag = html => {
+    const t = document.createElement("template");
+    t.innerHTML = html;
+    return t.content;
+  };
+  const topo = () => requestAnimationFrame(() => window.scrollTo(0, 0));
+
+  const refs = L("refs", []);
+  const agua = L("agua", []);
+  const pesos = L("pesos", []);
+  const tres = L("tres", []);
+  const hist = L("hist", []);
+  const exC = L("exC", []);
+  const notas = L("notasEvolucao", []);
+  const fotos = L("fotosEvolucao", []);
+  const trs = L("treinos", null) || [
+    { id: 1, nome: "Corpo todo em casa", exs: ["flexao", "agachamento", "afundo", "prancha", "ponte"] },
+    { id: 2, nome: "Abdômen e core", exs: ["abdominal", "pernas", "prancha", "escalador"] }
+  ];
+  let ses = L("ses", null);
+  let metaA = Number(L("metaAgua", 3)) || 3;
+  let metaP = L("metaPeso", null);
+  let filtro = "Todos";
+  let temaFiltro = "Todos";
+  let buscaTexto = "";
+  let tm = null;
+  let modalTimer = null;
+
+  const THEMES = [
+    { id: "purple", nome: "Roxo Neon", g: "#a855f7", g2: "#7e22ce", gl: "rgba(168,85,247,.26)", soft: "rgba(168,85,247,.12)" },
+    { id: "green", nome: "Verde Esmeralda", g: "#3ddc84", g2: "#27a860", gl: "rgba(61,220,132,.25)", soft: "rgba(61,220,132,.12)" },
+    { id: "blue", nome: "Azul Elétrico", g: "#38bdf8", g2: "#0284c7", gl: "rgba(56,189,248,.26)", soft: "rgba(56,189,248,.13)" },
+    { id: "amber", nome: "Laranja Fogo", g: "#fb923c", g2: "#ea580c", gl: "rgba(251,146,60,.26)", soft: "rgba(251,146,60,.13)" },
+    { id: "pink", nome: "Rosa Carmim", g: "#f472b6", g2: "#db2777", gl: "rgba(244,114,182,.26)", soft: "rgba(244,114,182,.13)" },
+    { id: "cyan", nome: "Ciano Menta", g: "#2dd4bf", g2: "#0d9488", gl: "rgba(45,212,191,.26)", soft: "rgba(45,212,191,.13)" }
+  ];
+
+  let cfg = Object.assign({
+    theme: "purple",
+    anim: "0.72",
+    dens: "normal",
+    rest: 60,
+    nome: "",
+    fraseCustom: ""
+  }, L("appCfg", {}));
+
+  function applyCfg() {
+    const th = THEMES.find(x => x.id === cfg.theme) || THEMES[0];
+    const r = document.documentElement.style;
+    r.setProperty("--g", th.g);
+    r.setProperty("--g2", th.g2);
+    r.setProperty("--gl", th.gl);
+    r.setProperty("--gsoft", th.soft);
+
+    if (cfg.anim === "0") {
+      document.body.classList.add("no-anim");
+      r.setProperty("--spd", "0.01");
+      if ($("hdrStatus")) $("hdrStatus").innerHTML = `<b>OFF</b> · Clean`;
+    } else {
+      document.body.classList.remove("no-anim");
+      r.setProperty("--spd", cfg.anim || "0.72");
+      if ($("hdrStatus")) $("hdrStatus").innerHTML = `<b>120Hz</b> · Clean`;
+    }
+    document.body.classList.toggle("compact", cfg.dens === "compact");
+
+    const saudacao = cfg.nome ? `Bora, ${cfg.nome}! ` : "Bora! ";
+    const autoFrases = [
+      saudacao + "Consistência constrói resultado. 💪",
+      "Cada treino e cada registro somam. 🔥",
+      "Hidratação em dia mantém o foco lá em cima. 💧",
+      "Acompanhe sua evolução passo a passo. 📸",
+      "Simples, limpo e no seu ritmo. ✨"
+    ];
+    if ($("frase")) {
+      $("frase").textContent = cfg.fraseCustom ? cfg.fraseCustom : autoFrases[new Date().getDate() % autoFrases.length];
+    }
+    if ($("cfgAnim")) $("cfgAnim").value = cfg.anim;
+    if ($("cfgDens")) $("cfgDens").value = cfg.dens;
+    if ($("cfgRest")) $("cfgRest").value = String(cfg.rest || 60);
+    if ($("cfgNome")) $("cfgNome").value = cfg.nome || "";
+    if ($("cfgFrase")) $("cfgFrase").value = cfg.fraseCustom || "";
+  }
+
+  const fig = (a, b, dur = "1.45s") => {
+    const an = (at, i) => `<animate attributeName="${at}" values="${a[i]};${b[i]};${a[i]}" dur="${dur}" calcMode="spline" keySplines=".22 1 .36 1;.22 1 .36 1" repeatCount="indefinite"/>`;
+    const ln = (p, q) => `<line x1="${a[p]}" y1="${a[p + 1]}" x2="${a[q]}" y2="${a[q + 1]}">${an("x1", p)}${an("y1", p + 1)}${an("x2", q)}${an("y2", q + 1)}</line>`;
+    return `<svg viewBox="0 0 100 100"><line x1="4" y1="89" x2="96" y2="89" stroke="#2a352f" stroke-width="2"/><g stroke="var(--g)" stroke-width="4.5" stroke-linecap="round" fill="none">${ln(2, 4)}${ln(2, 6)}${ln(6, 8)}${ln(4, 10)}${ln(10, 12)}${ln(4, 14)}${ln(14, 16)}</g><circle r="7" fill="var(--g)" cx="${a[0]}" cy="${a[1]}">${an("cx", 0)}${an("cy", 1)}</circle></svg>`;
+  };
+
+  const EX = [
+    { id: "flexao", n: "Flexão de braço", g: "Peito", d: "Mãos na largura dos ombros, abdômen firme e corpo alinhado. Desça com controle até quase tocar o peito no chão e empurre.", dur: "1.55s",
+      a: [76, 47, 66, 52, 40, 69, 67, 70, 67, 86, 27, 77, 14, 86, 27, 77, 14, 86], b: [76, 73, 66, 76, 40, 81, 55, 81, 67, 86, 27, 84, 14, 86, 27, 84, 14, 86] },
+    { id: "flexao-inclinada", n: "Flexão inclinada", g: "Peito", d: "Mãos apoiadas em sofá ou cadeira firme. Ótima para construir amplitude e controle antes da flexão tradicional.", dur: "1.55s",
+      a: [76, 34, 66, 40, 42, 64, 67, 56, 68, 70, 28, 75, 14, 86, 28, 75, 14, 86], b: [76, 54, 66, 58, 42, 74, 56, 64, 68, 70, 28, 80, 14, 86, 28, 80, 14, 86] },
+    { id: "flexao-diamante", n: "Flexão diamante (Tríceps)", g: "Braços", d: "Mãos próximas sob o peito formando um diamante. Mantenha cotovelos próximos e desça sem perder o alinhamento.", dur: "1.65s",
+      a: [76, 47, 66, 52, 40, 69, 65, 70, 64, 86, 27, 77, 14, 86, 27, 77, 14, 86], b: [76, 72, 66, 75, 40, 81, 54, 80, 64, 86, 27, 84, 14, 86, 27, 84, 14, 86] },
+    { id: "mergulho-banco", n: "Mergulho no banco/cadeira", g: "Braços", d: "Mãos apoiadas na borda de banco ou cadeira estável atrás do quadril. Flexione os cotovelos sem jogar os ombros para frente.", dur: "1.45s",
+      a: [32, 34, 34, 45, 38, 64, 26, 56, 24, 68, 58, 64, 74, 86, 62, 64, 78, 86], b: [32, 50, 34, 60, 38, 78, 22, 64, 24, 68, 58, 76, 74, 86, 62, 76, 78, 86] },
+    { id: "pike-pushup", n: "Flexão Pike (Ombros)", g: "Ombros", d: "Quadril elevado em V invertido. Direcione o topo da cabeça entre as mãos e empurre de volta.", dur: "1.65s",
+      a: [66, 58, 58, 48, 44, 24, 64, 68, 68, 86, 32, 54, 20, 86, 32, 54, 20, 86], b: [68, 76, 58, 64, 44, 34, 54, 78, 68, 86, 32, 58, 20, 86, 32, 58, 20, 86] },
+    { id: "agachamento", n: "Agachamento livre", g: "Pernas", d: "Pés na largura dos ombros. Projete o quadril para trás e para baixo mantendo o tronco estável e joelhos acompanhando os pés.", dur: "1.55s",
+      a: [48, 13, 48, 26, 48, 48, 58, 27, 68, 27, 48, 68, 48, 88, 48, 68, 48, 88], b: [50, 38, 44, 50, 36, 68, 56, 50, 66, 48, 58, 70, 48, 88, 58, 70, 48, 88] },
+    { id: "agachamento-sumo", n: "Agachamento sumô", g: "Pernas", d: "Base mais ampla com pontas dos pés levemente para fora. Enfatiza parte interna das coxas e glúteos.", dur: "1.55s",
+      a: [50, 13, 50, 26, 50, 48, 50, 38, 50, 48, 40, 68, 34, 88, 60, 68, 66, 88], b: [50, 38, 50, 50, 50, 68, 50, 60, 50, 68, 32, 68, 34, 88, 68, 68, 66, 88] },
+    { id: "agachamento-salto", n: "Agachamento com salto", g: "Pernas", d: "Agache com postura firme e suba em um salto leve, amortecendo suavemente com os joelhos na aterrissagem.", dur: "1.2s",
+      a: [50, 38, 44, 50, 36, 68, 56, 50, 66, 48, 58, 70, 48, 88, 58, 70, 48, 88], b: [48, 6, 48, 18, 48, 40, 44, 10, 42, 4, 48, 58, 48, 76, 48, 58, 48, 76] },
+    { id: "afundo", n: "Afundo alternado", g: "Pernas", d: "Passo firme à frente, descendo o tronco na vertical até o joelho de trás se aproximar do chão. Alterne as pernas.", dur: "1.6s",
+      a: [48, 13, 48, 26, 48, 48, 48, 37, 48, 48, 48, 68, 48, 88, 48, 68, 48, 88], b: [50, 26, 50, 38, 50, 60, 50, 50, 50, 60, 68, 64, 68, 88, 36, 82, 22, 86] },
+    { id: "panturrilha", n: "Elevação de panturrilha", g: "Pernas", d: "Eleve os calcanhares ao máximo, faça pausa curta no topo e desça devagar sem perder o equilíbrio.", dur: "1.35s",
+      a: [48, 13, 48, 26, 48, 48, 46, 38, 46, 50, 48, 68, 48, 88, 48, 68, 48, 88], b: [48, 6, 48, 19, 48, 41, 46, 31, 46, 43, 48, 61, 50, 82, 48, 61, 50, 82] },
+    { id: "ponte", n: "Ponte de glúteo", g: "Glúteos", d: "Deitado de costas, pés apoiados. Contraia o glúteo para elevar o quadril e desça com controle.", dur: "1.55s",
+      a: [12, 83, 22, 84, 46, 84, 32, 84, 42, 84, 62, 66, 66, 86, 62, 66, 66, 86], b: [14, 83, 24, 82, 46, 64, 34, 84, 44, 84, 62, 66, 66, 86, 62, 66, 66, 86] },
+    { id: "coice-gluteo", n: "Coice 4 apoios (Glúteos)", g: "Glúteos", d: "Em quatro apoios, empurre uma perna para trás e para cima mantendo o abdômen firme e sem arquear a lombar.", dur: "1.45s",
+      a: [74, 48, 64, 52, 38, 54, 64, 69, 64, 86, 38, 70, 34, 86, 42, 72, 30, 86], b: [74, 48, 64, 52, 38, 54, 64, 69, 64, 86, 38, 70, 34, 86, 20, 44, 10, 32] },
+    { id: "prancha", n: "Prancha isométrica", g: "Core", d: "Antebraços e pontas dos pés no chão. Mantenha tronco reto, glúteos e abdômen contraídos durante todo o tempo.", dur: "1.9s",
+      a: [72, 63, 62, 68, 37, 77, 64, 86, 76, 86, 24, 81, 12, 86, 24, 81, 12, 86], b: [72, 61, 62, 66, 37, 75, 64, 86, 76, 86, 24, 80, 12, 86, 24, 80, 12, 86] },
+    { id: "prancha-toque", n: "Prancha toque no ombro", g: "Core", d: "Em prancha alta, toque o ombro oposto com calma, evitando girar o quadril para os lados.", dur: "1.35s",
+      a: [76, 47, 66, 52, 40, 68, 66, 70, 66, 86, 27, 77, 14, 86, 27, 77, 14, 86], b: [76, 47, 66, 52, 40, 68, 66, 70, 66, 86, 27, 77, 14, 86, 62, 62, 66, 52] },
+    { id: "abdominal", n: "Abdominal supra", g: "Core", d: "Deitado com joelhos flexionados, tire os ombros do chão contraindo o abdômen sem puxar a cabeça.", dur: "1.45s",
+      a: [14, 83, 24, 84, 50, 84, 20, 74, 14, 78, 62, 66, 72, 86, 62, 66, 72, 86], b: [28, 62, 34, 68, 50, 84, 30, 60, 26, 60, 62, 66, 72, 86, 62, 66, 72, 86] },
+    { id: "pernas", n: "Elevação de pernas", g: "Core", d: "Deitado, lombar bem apoiada. Eleve as pernas com controle e desça devagar sem encostar no chão.", dur: "1.6s",
+      a: [14, 83, 24, 84, 50, 84, 32, 84, 42, 84, 66, 84, 82, 84, 66, 84, 82, 84], b: [14, 83, 24, 84, 50, 84, 32, 84, 42, 84, 50, 64, 50, 44, 50, 64, 50, 44] },
+    { id: "bicicleta", n: "Abdominal bicicleta", g: "Core", d: "Rotação controlada do tronco levando cotovelo em direção ao joelho oposto sem pressa.", dur: "1.2s",
+      a: [24, 66, 30, 72, 50, 84, 26, 60, 20, 62, 42, 64, 34, 62, 68, 78, 84, 80], b: [24, 66, 30, 72, 50, 84, 38, 62, 44, 64, 68, 78, 84, 80, 42, 64, 34, 62] },
+    { id: "escalador", n: "Escalador (Mountain Climber)", g: "Core", d: "Apoio das mãos no chão, alterne a flexão dos joelhos à frente mantendo o core firme e quadril estável.", dur: "1s",
+      a: [76, 47, 66, 52, 40, 64, 66, 70, 66, 86, 27, 75, 14, 86, 52, 68, 44, 84], b: [76, 47, 66, 52, 40, 64, 66, 70, 66, 86, 52, 68, 44, 84, 27, 75, 14, 86] },
+    { id: "superman", n: "Superman", g: "Costas", d: "De bruços, eleve braços e pernas suavemente, segure 1 segundo e desça com controle.", dur: "1.6s",
+      a: [80, 83, 70, 84, 44, 84, 80, 84, 90, 84, 28, 84, 12, 84, 28, 84, 12, 84], b: [82, 74, 70, 78, 44, 84, 82, 70, 92, 66, 28, 80, 12, 76, 28, 80, 12, 76] },
+    { id: "remada-toalha", n: "Puxada escapular no chão", g: "Costas", d: "De bruços, puxe os cotovelos para trás aproximando as escápulas para ativar a musculatura das costas.", dur: "1.55s",
+      a: [80, 82, 70, 84, 44, 84, 82, 84, 94, 84, 28, 84, 12, 84, 28, 84, 12, 84], b: [80, 75, 70, 79, 44, 84, 56, 70, 68, 74, 28, 84, 12, 84, 28, 84, 12, 84] },
+    { id: "polichinelo", n: "Polichinelo", g: "Cardio", d: "Movimento rítmico abrindo e fechando pernas e braços para aquecer e elevar a frequência cardíaca.", dur: "0.95s",
+      a: [50, 14, 50, 27, 50, 49, 44, 39, 42, 50, 47, 68, 46, 88, 53, 68, 54, 88], b: [50, 11, 50, 24, 50, 46, 34, 16, 42, 6, 38, 66, 30, 86, 62, 66, 70, 86] },
+    { id: "corrida-parada", n: "Corrida estacionária (Joelhos altos)", g: "Cardio", d: "Eleve os joelhos de forma alternada acompanhando com os braços em ritmo constante.", dur: "0.85s",
+      a: [50, 14, 50, 27, 50, 49, 40, 36, 56, 34, 64, 46, 66, 64, 46, 68, 42, 88], b: [50, 14, 50, 27, 50, 49, 60, 36, 44, 34, 46, 68, 42, 88, 64, 46, 66, 64] },
+    { id: "burpee", n: "Burpee adaptado", g: "Cardio", d: "Agache, apoie as mãos, estenda os pés para trás, retorne e finalize com impulso leve.", dur: "1.85s",
+      a: [48, 12, 48, 25, 48, 47, 44, 15, 44, 6, 48, 68, 48, 88, 48, 68, 48, 88], b: [76, 47, 66, 52, 40, 69, 67, 70, 67, 86, 27, 77, 14, 86, 27, 77, 14, 86] }
+  ];
+
+  const TEMAS = [
+    {
+      id: "t-expresso", nome: "Express 12 min", cat: "Rápido", min: "12 min", lvl: "Iniciante",
+      desc: "Sequência ágil e completa para dias corridos, sem equipamento.",
+      guia: "Faça 2 a 3 voltas com 30s de descanso entre os exercícios. Priorize amplitude limpa sem acelerar demais.",
+      exs: ["polichinelo", "agachamento", "flexao", "prancha", "ponte"]
+    },
+    {
+      id: "t-hiit-casa", nome: "Cardio & Queima HIIT", cat: "Cardio", min: "18 min", lvl: "Intermediário",
+      desc: "Blocos dinâmicos para condicionamento e gasto calórico.",
+      guia: "Trabalhe 40s de execução por 20s de pausa, completando 3 a 4 rodadas com 1 min entre elas.",
+      exs: ["polichinelo", "agachamento-salto", "escalador", "corrida-parada", "burpee"]
+    },
+    {
+      id: "t-superiores", nome: "Peito, Ombros & Braços", cat: "Superiores", min: "20 min", lvl: "Intermediário",
+      desc: "Foco em empurrar, estabilidade de ombros e tríceps.",
+      guia: "3 a 4 séries de 8 a 15 repetições com 60–75s de descanso. Se falhar antes de 8, use a flexão inclinada.",
+      exs: ["flexao", "flexao-inclinada", "pike-pushup", "flexao-diamante", "mergulho-banco"]
+    },
+    {
+      id: "t-pernas-gluteos", nome: "Pernas & Glúteos Sem Peso", cat: "Pernas & Glúteos", min: "22 min", lvl: "Todos",
+      desc: "Trabalho completo de coxas, glúteos e panturrilhas.",
+      guia: "Desça em 2–3 segundos e faça pausa de 1s no ponto de maior contração. 3 a 4 séries com 60–90s de pausa.",
+      exs: ["agachamento", "agachamento-sumo", "afundo", "ponte", "coice-gluteo", "panturrilha"]
+    },
+    {
+      id: "t-core-blindado", nome: "Core & Abdômen Blindado", cat: "Core", min: "15 min", lvl: "Todos",
+      desc: "Fortalecimento de abdômen, oblíquos e estabilizadores do tronco.",
+      guia: "3 séries de 12–20 reps (ou 25–45s em prancha) com 30–45s de descanso. Controle a respiração a cada movimento.",
+      exs: ["prancha", "abdominal", "bicicleta", "pernas", "prancha-toque", "escalador"]
+    },
+    {
+      id: "t-postura", nome: "Costas & Postura em Casa", cat: "Costas & Postura", min: "14 min", lvl: "Iniciante",
+      desc: "Ativação posterior e mobilidade de coluna para compensar longas horas sentado.",
+      guia: "Movimentos lentos e conscientes: 3 séries de 10–12 repetições (ou 30s de prancha) com 45s de pausa.",
+      exs: ["superman", "remada-toalha", "ponte", "prancha", "panturrilha"]
+    },
+    {
+      id: "t-full-body", nome: "Full Body Clássico", cat: "Full Body", min: "24 min", lvl: "Intermediário",
+      desc: "Treino equilibrado abrangendo os principais grupos musculares no mesmo dia.",
+      guia: "3 a 4 séries de 10–15 repetições com 60s de descanso. Ideal para 3 a 4 sessões por semana.",
+      exs: ["polichinelo", "agachamento", "flexao", "superman", "afundo", "abdominal"]
+    }
+  ];
+
+  const GUIAS_NUTRICAO = [
+    { q: "🥗 Montagem simples do prato", a: `Organize as refeições principais de forma visual e prática:<ul><li><b>50% legumes e verduras:</b> aumentam volume, fibras e saciedade.</li><li><b>25% proteína magra:</b> frango, ovos, peixe, carne magra, tofu ou iogurte.</li><li><b>25% carboidrato:</b> arroz, feijão, batata, mandioca, aveia ou pães.</li></ul>` },
+    { q: "🥩 Proteína ao longo do dia", a: `<ul><li>Referência prática comum: <b>1,6 g a 2,0 g por kg</b> de peso corporal/dia.</li><li>Dividir em 3 a 4 refeições facilita o consumo e ajuda na recuperação muscular.</li></ul>` },
+    { q: "⚡ Antes e depois do treino", a: `<ul><li><b>Pré-treino:</b> carboidrato de fácil digestão (ex.: fruta, aveia, pão ou tapioca) para ter energia sem desconforto.</li><li><b>Pós-treino:</b> fonte de proteína + carboidrato para recuperar fibras e repor energia.</li></ul>` }
+  ];
+
+  const GUIAS_TREINO = [
+    { q: "📈 Como progredir sem equipamento", a: `<ul><li><b>Repetições e séries:</b> evolua de 3×10 para 4×12 mantendo boa técnica.</li><li><b>Cadência:</b> desça em 2–3s e suba com firmeza.</li><li><b>Progressão de variação:</b> avance para versões mais exigentes quando dominar a atual.</li></ul>` },
+    { q: "⏱️ Descanso entre séries", a: `<ul><li><b>Exercícios completos / pernas / superiores:</b> 60 a 90s.</li><li><b>Abdômen e core:</b> 30 a 45s.</li><li><b>Circuitos rápidos:</b> 15 a 30s.</li></ul>` }
+  ];
+
+  const GUIAS_GERAIS = [
+    { q: "📸 Como tirar boas fotos de evolução", a: `<ul><li>Tire sempre no <b>mesmo horário e iluminação</b> (ex.: manhã após acordar).</li><li>Mantenha poses parecidas (frente, lado e costas) e mesma distância da câmera.</li><li>Compare ciclos de 2 a 4 semanas para enxergar mudanças reais.</li></ul>` },
+    { q: "📝 Como usar as notas de evolução", a: `<ul><li>Registre peso, medidas, qualidade do sono, energia no treino e ajustes na rotina.</li><li>Revisar notas antigas mostra o que funcionou melhor para você.</li></ul>` },
+    { q: "😴 Sono e recuperação", a: `<ul><li>É durante o descanso e o sono que o corpo consolida adaptações físicas e hormonais.</li><li>Regularidade no horário de dormir melhora disposição e constância.</li></ul>` }
+  ];
+
+  const exAll = () => EX.concat(exC);
+  const exById = id => exAll().find(e => e.id === id) || { id, n: id, g: "Outro", d: "" };
+  const temaById = id => TEMAS.find(t => t.id === id);
+  const art = (e, cls = "") => {
+    const base = e && e.a ? e : EX.find(x => x.id === (e && e.base));
+    const svg = base ? fig(base.a, base.b, base.dur || "1.45s") : `<div style="font-size:28px">🏋️</div>`;
+    return `<div class="art ${cls}">${svg}</div>`;
+  };
+  const ult = id => {
+    for (let i = hist.length - 1; i >= 0; i--) {
+      const x = (hist[i].exs || []).find(e => e.id === id);
+      if (x && x.s && x.s.length) return x.s[x.s.length - 1];
+    }
+    return null;
+  };
+  const novoEx = id => {
+    const u = ult(id);
+    return { id, s: [0, 1, 2].map(() => ({ r: u ? u.r : 12, c: u ? u.c : 0, ok: 0 })) };
+  };
+  const addSes = id => {
+    if (!ses) ses = { nome: "Treino livre", ini: Date.now(), exs: [] };
+    ses.exs.push(novoEx(id));
+    S("ses", ses);
+    fecha();
+    render();
+    topo();
+  };
+
+  function gotas() {
+    if (cfg.anim === "0") return;
+    const f = document.createDocumentFragment();
+    for (let i = 0; i < 4; i++) {
+      const g = document.createElement("div");
+      g.className = "gota";
+      g.textContent = "💧";
+      g.style.left = (30 + Math.random() * 40) + "%";
+      g.style.top = (20 + Math.random() * 10) + "%";
+      g.style.animationDelay = (i * 0.08) + "s";
+      f.appendChild(g);
+      setTimeout(() => { if (g.parentNode) g.parentNode.removeChild(g); }, 850);
+    }
+    document.body.appendChild(f);
+  }
+
+  function confete() {
+    if (cfg.anim === "0") return;
+    const th = THEMES.find(x => x.id === cfg.theme) || THEMES[0];
+    const c = [th.g, "#4fc3f7", "#ffd54f", "#ff8a65"];
+    const f = document.createDocumentFragment();
+    for (let i = 0; i < 32; i++) {
+      const e = document.createElement("div");
+      e.className = "conf";
+      e.style.left = (Math.random() * 100) + "%";
+      e.style.background = c[i % 4];
+      e.style.animationDelay = (Math.random() * 0.4) + "s";
+      f.appendChild(e);
+      setTimeout(() => { if (e.parentNode) e.parentNode.removeChild(e); }, 1950);
+    }
+    document.body.appendChild(f);
+  }
+
+  const tot = () => agua.filter(x => x.d === hoje()).reduce((s, x) => s + Number(x.v || 0), 0);
+
+  function addAgua(v) {
+    const val = Number(v);
+    if (!(val > 0)) return;
+    const antes = tot();
+    agua.push({ id: Date.now() + Math.random(), d: hoje(), h: hora(), v: val });
+    S("agua", agua);
+    gotas();
+    render();
+    const b = $("aT");
+    if (b) {
+      b.classList.remove("pulo");
+      void b.offsetWidth;
+      b.classList.add("pulo");
+    }
+    if (antes < metaA && tot() >= metaA) confete();
+  }
+
+  function descanso(n) {
+    clearInterval(tm);
+    const el = $("desc");
+    if (!el) return;
+    el.style.display = "block";
+    let r = Number(n) || 60;
+    const f = () => {
+      el.textContent = "Descanso " + Math.floor(r / 60) + ":" + pad(r % 60);
+      if (r-- <= 0) {
+        clearInterval(tm);
+        el.textContent = "Bora pra próxima! 💪";
+        if (navigator.vibrate) {
+          try { navigator.vibrate(220); } catch (e) {}
+        }
+      }
+    };
+    f();
+    tm = setInterval(f, 1000);
+  }
+
+  setInterval(() => {
+    const c = $("cron");
+    if (c && ses && ses.ini) {
+      c.textContent = Math.max(0, Math.floor((Date.now() - ses.ini) / 60000)) + " min";
+    }
+  }, 1000);
+
+  /* ---- Notas com data e hora ---- */
+  function rNotas() {
+    if ($("notaQtd")) {
+      $("notaQtd").textContent = notas.length + (notas.length === 1 ? " nota" : " notas");
+    }
+    if (!$("listaNotas")) return;
+    const ordenadas = notas.slice().sort((a, b) => b.id - a.id);
+    $("listaNotas").replaceChildren(frag(
+      ordenadas.length ? ordenadas.map(n => `
+        <div class="nota-card">
+          <div class="nota-meta">
+            <span class="nota-dt">🗓️ ${esc(n.dh)}</span>
+            <button class="x" data-del="notasEvolucao:${n.id}" aria-label="Excluir nota">×</button>
+          </div>
+          <div class="nota-txt">${esc(n.txt)}</div>
+        </div>`).join("") : vz("Nenhuma nota ainda. Escreva sua primeira anotação de evolução.")
+    ));
+  }
+
+  /* ---- Fotos de evolução com data e hora ---- */
+  function rFotos() {
+    if ($("fotoQtd")) {
+      $("fotoQtd").textContent = fotos.length + (fotos.length === 1 ? " foto" : " fotos");
+    }
+    if ($("rF")) $("rF").textContent = fotos.length;
+    if ($("rFM")) {
+      const ultFoto = fotos.slice().sort((a, b) => b.id - a.id)[0];
+      $("rFM").textContent = ultFoto ? `Última: ${ultFoto.dh}` : "Nenhuma foto salva";
+    }
+    if (!$("fotoGrid")) return;
+    const ordenadas = fotos.slice().sort((a, b) => b.id - a.id);
+    $("fotoGrid").replaceChildren(frag(
+      ordenadas.length ? ordenadas.map(f => `
+        <div class="foto-item">
+          <img class="foto-thumb" src="${f.img}" alt="Evolução ${esc(f.dh)}" data-ver-foto="${f.id}">
+          <div class="foto-info">
+            <div class="foto-dt">📸 ${esc(f.dh)}</div>
+            ${f.nota ? `<div class="foto-leg">${esc(f.nota)}</div>` : `<div class="mu" style="font-size:11.5px;margin-top:4px">Sem observação</div>`}
+            <div class="foto-rodape">
+              <button class="sec peq" style="padding:5px 9px;font-size:11.5px" data-ver-foto="${f.id}">Ampliar</button>
+              <button class="x" style="padding:2px 6px;font-size:18px" data-del="fotosEvolucao:${f.id}" aria-label="Excluir foto">×</button>
+            </div>
+          </div>
+        </div>`).join("") : vz("Nenhuma foto enviada ainda. Toque acima para registrar sua primeira foto.")
+    ));
+  }
+
+  function comprimirFoto(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("leitura"));
+      reader.onload = ev => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("imagem"));
+        img.onload = () => {
+          const maxSide = 960;
+          let { width: w, height: h } = img;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+            else { w = Math.round((w * maxSide) / h); h = maxSide; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", 0.78));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  if ($("fotoInput")) {
+    $("fotoInput").addEventListener("change", async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const st = $("fotoStatus");
+      if (st) st.textContent = "Salvando foto com data e hora...";
+      try {
+        const dataUrl = await comprimirFoto(file);
+        const dh = dataHoraAtual();
+        const nota = $("fotoNota") ? $("fotoNota").value.trim() : "";
+        fotos.push({ id: Date.now(), dh, nota, img: dataUrl });
+        if (!S("fotosEvolucao", fotos)) {
+          fotos.pop();
+          if (st) st.textContent = "Espaço local cheio. Exclua fotos antigas para adicionar novas.";
+          e.target.value = "";
+          return;
+        }
+        if ($("fotoNota")) $("fotoNota").value = "";
+        if (st) st.textContent = `Foto salva em ${dh}!`;
+        rFotos();
+      } catch (err) {
+        if (st) st.textContent = "Não foi possível processar essa imagem.";
+      }
+      e.target.value = "";
+    });
+  }
+
+  /* ---- Renderização geral ---- */
+  const xb = (k, i) => `<button class="x" data-del="${k}:${i}" aria-label="Excluir">×</button>`;
+
+  function rSes() {
+    const el = $("ses");
+    if (!el) return;
+    if (!ses) {
+      el.innerHTML = vz("Nenhum treino em andamento.") + `<button data-act="escolher">Começar treino</button>`;
+      return;
+    }
+    el.replaceChildren(frag(
+      `<div class="item" style="padding-top:0"><b>${esc(ses.nome)}</b><small id="cron" style="margin:0"></small></div>` +
+      (ses.exs || []).map((x, i) => {
+        const e = exById(x.id);
+        return `<div class="tb">
+          <div class="exc" style="padding:0 0 10px;border:0">
+            ${art(e, "sm")}
+            <div class="ei"><b>${esc(e.n)}</b><small style="margin:0">${esc(e.g)}</small></div>
+            <button class="x" data-rmx="${i}">×</button>
+          </div>
+          <div class="sr"><span class="n"></span><small>Reps</small><small>Carga kg</small><span style="flex:0 0 44px"></span></div>` +
+          (x.s || []).map((s, j) => `<div class="sr">
+            <span class="n">${j + 1}</span>
+            <input type="number" inputmode="numeric" value="${esc(s.r)}" data-i="${i}" data-j="${j}" data-k="r">
+            <input type="number" inputmode="decimal" step="0.5" value="${esc(s.c)}" data-i="${i}" data-j="${j}" data-k="c">
+            <button class="ok${s.ok ? " feito" : ""}" data-ok="${i}:${j}">✓</button>
+          </div>`).join("") +
+          `<button class="sec peq" data-add="${i}">+ série</button>
+        </div>`;
+      }).join("") +
+      `<div id="desc" class="timer" style="display:none"></div>
+      <button class="sec" data-act="addEx" style="margin-bottom:8px">+ Adicionar exercício</button>
+      <button data-act="fim">Finalizar treino</button>
+      <button class="sec" data-act="cancela" style="margin-top:8px">Cancelar treino</button>`
+    ));
+  }
+
+  function rTemas() {
+    const cats = ["Todos", "Rápido", "Cardio", "Superiores", "Pernas & Glúteos", "Core", "Costas & Postura", "Full Body"];
+    if ($("tfl")) {
+      $("tfl").replaceChildren(frag(
+        cats.map(c => `<button class="chip${c === temaFiltro ? " on" : ""}" data-tf="${esc(c)}">${esc(c)}</button>`).join("")
+      ));
+    }
+    if ($("temasLib")) {
+      const lista = TEMAS.filter(t => temaFiltro === "Todos" || t.cat === temaFiltro);
+      $("temasLib").replaceChildren(frag(
+        lista.length ? lista.map(t => {
+          const pills = t.exs.map(id => {
+            const e = exById(id);
+            return `<div class="mini-pill">${art(e, "xs")}<div><b>${esc(e.n)}</b><span>${esc(e.g)}</span></div></div>`;
+          }).join("");
+          return `<div class="tema-card">
+            <div>
+              <b>${esc(t.nome)}</b>
+              <div style="margin-top:5px">
+                <span class="tag">${esc(t.cat)}</span>
+                <span class="tag meta">${esc(t.min)}</span>
+                <span class="tag lvl">${esc(t.lvl)}</span>
+              </div>
+            </div>
+            <div class="tema-desc">${esc(t.desc)}</div>
+            <div class="tema-desc" style="color:var(--tx);background:#0f1311;border:1px solid var(--ln);border-radius:12px;padding:9px 11px;font-size:12.5px">
+              <b>Guia do treino:</b> ${esc(t.guia)}
+            </div>
+            <div class="mini-strip">${pills}</div>
+            <div class="row">
+              <button class="peq" data-tema-ini="${esc(t.id)}">Iniciar</button>
+              <button class="sec peq" data-tema-edit="${esc(t.id)}">Personalizar</button>
+              <button class="sec peq" data-tema-salva="${esc(t.id)}">+ Salvar</button>
+            </div>
+          </div>`;
+        }).join("") : vz("Nenhum treino nessa categoria.")
+      ));
+    }
+  }
+
+  function rExLib() {
+    const grupos = ["Todos", "Peito", "Braços", "Ombros", "Pernas", "Glúteos", "Core", "Costas", "Cardio", "Outro"];
+    if ($("fl")) {
+      $("fl").replaceChildren(frag(
+        grupos.map(g => `<button class="chip${g === filtro ? " on" : ""}" data-f="${esc(g)}">${esc(g)}</button>`).join("")
+      ));
+    }
+    if ($("lib")) {
+      const q = buscaTexto.trim().toLowerCase();
+      const itens = exAll().filter(e => {
+        const okGrupo = filtro === "Todos" || e.g === filtro;
+        const okBusca = !q || e.n.toLowerCase().includes(q) || e.g.toLowerCase().includes(q) || (e.d && e.d.toLowerCase().includes(q));
+        return okGrupo && okBusca;
+      });
+      $("lib").replaceChildren(frag(
+        itens.length ? itens.map(e => `
+          <div class="exc">
+            ${art(e)}
+            <div class="ei">
+              <b>${esc(e.n)}</b>
+              <span class="tag">${esc(e.g)}</span>
+              <small>${esc(e.d || "Exercício personalizado.")}</small>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="sec peq" data-ex="${esc(e.id)}">+ Treino atual</button>
+                <button class="sec peq" data-ex-salvar="${esc(e.id)}">+ Salvar em treino</button>
+                ${e.custom ? `<button class="x" style="padding:4px 8px;font-size:16px" data-del-ex="${esc(e.id)}" title="Excluir exercício">×</button>` : ""}
+              </div>
+            </div>
+          </div>`).join("") : vz("Nenhum exercício encontrado.")
+      ));
+    }
+  }
+
+  function rGuias() {
+    const renderList = (el, arr) => {
+      if (!el) return;
+      el.replaceChildren(frag(
+        arr.map(g => `
+          <div class="guide-item">
+            <button class="guide-q" data-toggle-guide="1">
+              <span>${esc(g.q)}</span>
+              <span class="arr">▾</span>
+            </button>
+            <div class="guide-a">${g.a}</div>
+          </div>`).join("")
+      ));
+    };
+    renderList($("guiaComida"), GUIAS_NUTRICAO);
+    renderList($("guiaTreino"), GUIAS_TREINO);
+    renderList($("guiaGeral"), GUIAS_GERAIS);
+  }
+
+  function rSwatches() {
+    if (!$("swatchList")) return;
+    $("swatchList").replaceChildren(frag(
+      THEMES.map(t => `
+        <button class="swatch${cfg.theme === t.id ? " on" : ""}" data-set-theme="${esc(t.id)}">
+          <i style="background:${t.g}"></i>
+          <span>${esc(t.nome.split(" ")[0])}</span>
+        </button>`).join("")
+    ));
+  }
+
+  function render() {
+    const h = hoje();
+    const t = tot();
+    const ratio = Math.min(1, t / Math.max(0.1, metaA));
+    const rh = refs.filter(x => x.d === h);
+    const ah = agua.filter(x => x.d === h);
+    const th = hist.filter(x => x.d === h).length + tres.filter(x => x.d === h).length;
+
+    if ($("aT")) $("aT").textContent = lt(t);
+    if ($("aT2")) $("aT2").textContent = lt(t);
+    if ($("nv")) $("nv").style.transform = `translate3d(0,${(1 - ratio) * 100}%,0)`;
+    if ($("aB")) $("aB").style.transform = `scaleX(${ratio})`;
+    if ($("aM")) $("aM").textContent = t >= metaA ? "Meta batida! 🎉" : "Faltam " + lt(Math.max(0, metaA - t)) + " pra meta de " + lt(metaA);
+    if ($("mA")) $("mA").value = metaA;
+
+    if ($("rR")) $("rR").textContent = rh.length;
+    if ($("rT")) $("rT").textContent = th;
+
+    const ps = pesos.slice().sort((a, b) => a.id - b.id);
+    const u = ps[ps.length - 1];
+    let m = "";
+    if (u) {
+      if ($("rP")) $("rP").textContent = kg(u.v);
+      if (metaP) {
+        const f = u.v - metaP;
+        m = Math.abs(f) < 0.05 ? "Meta atingida! 🏆" : f > 0 ? "Faltam " + kg(f) + " pra meta de " + kg(metaP) : "Passou " + kg(-f) + " da meta de " + kg(metaP);
+      }
+    } else {
+      if ($("rP")) $("rP").textContent = "--";
+      m = metaP ? "Meta: " + kg(metaP) : "Defina sua meta na aba Peso";
+    }
+    if ($("rPM")) $("rPM").textContent = m;
+    if ($("fM")) $("fM").textContent = m;
+    if ($("mP") && metaP) $("mP").value = metaP;
+
+    if ($("lr")) {
+      $("lr").replaceChildren(frag(
+        rh.length ? rh.slice().reverse().map(x => `<div class="item"><div><b>${esc(x.tipo)}</b> <small style="display:inline">${esc(x.h)}</small><div>${esc(x.txt)}</div></div>${xb("refs", x.id)}</div>`).join("") : vz("Nenhuma refeição ainda. Bora anotar!")
+      ));
+    }
+    if ($("la")) {
+      $("la").replaceChildren(frag(
+        ah.length ? ah.slice().reverse().map(x => `<div class="item"><div>${lt(x.v)}<small>${esc(x.h)}</small></div>${xb("agua", x.id)}</div>`).join("") : vz("Nenhuma água registrada hoje.")
+      ));
+    }
+
+    const pd = ps.slice().reverse();
+    if ($("lp")) {
+      $("lp").replaceChildren(frag(
+        pd.length ? pd.map((x, i) => {
+          const q = pd[i + 1];
+          let d = "<small>Primeira pesagem</small>";
+          if (q) {
+            const z = x.v - q.v;
+            d = `<small class="${z > 0 ? "up" : "dn"}">${z > 0 ? "+" : ""}${z.toFixed(1).replace(".", ",")} kg vs. anterior</small>`;
+          }
+          return `<div class="item"><div><b>${kg(x.v)}</b> <small style="display:inline">${fd(x.d)}</small>${d}</div>${xb("pesos", x.id)}</div>`;
+        }).join("") : vz("Anote sua primeira pesagem.")
+      ));
+    }
+
+    rSes();
+    rTemas();
+
+    if ($("mt")) {
+      $("mt").replaceChildren(frag(
+        trs.length ? trs.map(x => `<div class="item"><div><b>${esc(x.nome)}</b><small>${(x.exs || []).length} exercícios · ${(x.exs || []).map(id => exById(id).n).join(", ")}</small></div><div style="display:flex;gap:6px;flex:none"><button class="peq" data-ini="${esc(x.id)}">Iniciar</button>${xb("treinos", x.id)}</div></div>`).join("") : vz("Crie ou salve um treino montado acima.")
+      ));
+    }
+
+    rExLib();
+    rNotas();
+    rFotos();
+    rSwatches();
+
+    const hs = hist.map(x => ({
+      id: x.id, k: "hist", d: x.d,
+      t: (x.nome || "Treino") + " · " + (x.min || 1) + " min",
+      s: (x.exs || []).map(e => {
+        const s0 = (e.s && e.s[0]) || { r: 0, c: 0 };
+        return e.n + " " + (e.s ? e.s.length : 0) + "x" + s0.r + (s0.c ? " · " + s0.c + " kg" : "");
+      }).join(" | ")
+    })).concat(tres.map(x => ({
+      id: x.id, k: "tres", d: x.d, t: x.ex, s: x.carga + " kg · " + x.series
+    }))).sort((a, b) => b.id - a.id).slice(0, 30);
+
+    if ($("hi")) {
+      $("hi").replaceChildren(frag(
+        hs.length ? hs.map(x => `<div class="item"><div><b>${esc(x.t)}</b><small>${fd(x.d)} · ${esc(x.s)}</small></div>${xb(x.k, x.id)}</div>`).join("") : vz("O histórico aparece aqui.")
+      ));
+    }
+  }
+
+  /* ---- Modais e Ações ---- */
+  function modal(h) {
+    clearTimeout(modalTimer);
+    if ($("mc")) $("mc").innerHTML = h;
+    if ($("md")) $("md").classList.add("on");
+  }
+  function fecha() {
+    if ($("md")) $("md").classList.remove("on");
+    clearTimeout(modalTimer);
+    modalTimer = setTimeout(() => { if ($("mc")) $("mc").innerHTML = ""; }, 240);
+  }
+  const opts = (a, at) => a.map(e => `<button class="sec" style="margin-bottom:8px;text-align:left" ${at}="${esc(e.id)}">${esc(e.n || e.nome)}</button>`).join("");
+
+  function abrirBuilderTreino(nomeInicial = "", selecionados = []) {
+    const setSel = new Set(selecionados);
+    modal(`<h3>${nomeInicial ? "Personalizar treino" : "Novo treino"}</h3>
+      <input id="tn" value="${esc(nomeInicial)}" placeholder="Nome do treino (ex: Treino A)">
+      <div style="max-height:46vh;overflow:auto;margin-bottom:10px">
+        ${exAll().map(e => `
+          <label class="ck">
+            <input type="checkbox" value="${esc(e.id)}" ${setSel.has(e.id) ? "checked" : ""}>
+            ${art(e, "xs")}
+            <div style="flex:1;min-width:0"><b>${esc(e.n)}</b><small style="margin:0">${esc(e.g)}</small></div>
+          </label>`).join("")}
+      </div>
+      <input id="te" placeholder="Adicionar exercício rápido neste treino (opcional)">
+      <div class="row">
+        <button class="sec" data-act="salvaT">Salvar treino</button>
+        <button data-act="iniciaBuilder">Iniciar agora</button>
+      </div>`);
+  }
+
+  function lerBuilder() {
+    const n = ($("tn") && $("tn").value.trim()) || "Meu treino";
+    const ids = [...document.querySelectorAll('#mc input[type="checkbox"]:checked')].map(c => c.value);
+    const x = $("te") ? $("te").value.trim() : "";
+    if (x) {
+      const id = "c" + Date.now();
+      exC.push({ id, n: x, g: "Outro", d: "Exercício personalizado.", base: "agachamento", custom: 1 });
+      S("exC", exC);
+      ids.push(id);
+    }
+    return { n, ids };
+  }
+
+  const A = {
+    addRef() {
+      const t = $("rx") ? $("rx").value.trim() : "";
+      if (!t) return;
+      refs.push({ id: Date.now(), d: hoje(), h: hora(), tipo: $("rt") ? $("rt").value : "Refeição", txt: t });
+      S("refs", refs);
+      if ($("rx")) $("rx").value = "";
+      render();
+    },
+    addPeso() {
+      const v = parseFloat($("pI") ? $("pI").value : "");
+      if (!v || v <= 0) return;
+      pesos.push({ id: Date.now(), d: hoje(), v });
+      S("pesos", pesos);
+      if ($("pI")) $("pI").value = "";
+      render();
+    },
+    addNota() {
+      const t = $("notaTexto") ? $("notaTexto").value.trim() : "";
+      if (!t) return;
+      notas.push({ id: Date.now(), dh: dataHoraAtual(), txt: t });
+      S("notasEvolucao", notas);
+      if ($("notaTexto")) $("notaTexto").value = "";
+      rNotas();
+    },
+    escolherFoto() {
+      if ($("fotoInput")) $("fotoInput").click();
+    },
+    mA() {
+      const v = parseFloat($("mA") ? $("mA").value : "");
+      if (v > 0) { metaA = v; S("metaAgua", v); render(); }
+    },
+    mP() {
+      const v = parseFloat($("mP") ? $("mP").value : "");
+      if (v > 0) { metaP = v; S("metaPeso", v); render(); }
+    },
+    aguaO() {
+      addAgua(parseFloat($("aO") ? $("aO").value : ""));
+      if ($("aO")) $("aO").value = "";
+    },
+    escolher() {
+      modal(`<h3>Escolher treino</h3>
+        <div class="mu" style="margin-bottom:8px">Meus treinos</div>
+        ${opts(trs, "data-ini")}
+        <div class="mu" style="margin:10px 0 8px">Treinos montados</div>
+        ${opts(TEMAS, "data-tema-ini")}
+        <button style="margin-top:6px" data-ini="0">Treino livre em branco</button>`);
+    },
+    novoT() { abrirBuilderTreino("", []); },
+    salvaT() {
+      const { n, ids } = lerBuilder();
+      if (!ids.length) return;
+      trs.push({ id: Date.now(), nome: n, exs: ids });
+      S("treinos", trs);
+      fecha();
+      render();
+    },
+    iniciaBuilder() {
+      const { n, ids } = lerBuilder();
+      if (!ids.length) return;
+      ses = { nome: n, ini: Date.now(), exs: ids.map(novoEx) };
+      S("ses", ses);
+      fecha();
+      render();
+      topo();
+    },
+    novoExModal() {
+      modal(`<h3>Novo exercício na biblioteca</h3>
+        <input id="exNome" placeholder="Nome do exercício (ex: Agachamento búlgaro)">
+        <select id="exGrupo">
+          <option>Pernas</option><option>Glúteos</option><option>Peito</option>
+          <option>Braços</option><option>Ombros</option><option>Core</option>
+          <option>Costas</option><option>Cardio</option><option>Outro</option>
+        </select>
+        <select id="exBase">
+          <option value="agachamento">Animação: Agachamento</option>
+          <option value="afundo">Animação: Afundo</option>
+          <option value="flexao">Animação: Flexão</option>
+          <option value="prancha">Animação: Prancha</option>
+          <option value="abdominal">Animação: Abdominal</option>
+          <option value="ponte">Animação: Ponte de glúteo</option>
+          <option value="superman">Animação: Superman</option>
+          <option value="polichinelo">Animação: Polichinelo</option>
+        </select>
+        <input id="exDesc" placeholder="Dica de execução (opcional)">
+        <button data-act="salvaExLib">Adicionar à biblioteca</button>`);
+    },
+    salvaExLib() {
+      const n = $("exNome") ? $("exNome").value.trim() : "";
+      if (!n) return;
+      const g = $("exGrupo") ? $("exGrupo").value : "Outro";
+      const base = $("exBase") ? $("exBase").value : "agachamento";
+      const d = ($("exDesc") && $("exDesc").value.trim()) || "Exercício adicionado por você.";
+      exC.push({ id: "c" + Date.now(), n, g, base, d, custom: 1 });
+      S("exC", exC);
+      fecha();
+      render();
+    },
+    addEx() {
+      modal(`<h3>Adicionar exercício ao treino</h3>
+        <div style="max-height:60vh;overflow:auto">
+          ${exAll().map(e => `
+            <button class="sec" style="margin-bottom:8px;display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px" data-pick="${esc(e.id)}">
+              ${art(e, "xs")}
+              <div><b>${esc(e.n)}</b><small style="margin:0">${esc(e.g)}</small></div>
+            </button>`).join("")}
+        </div>`);
+    },
+    fim() {
+      if (!ses) return;
+      const f = (ses.exs || []).map(x => ({
+        id: x.id,
+        n: exById(x.id).n,
+        s: (x.s || []).filter(s => s.ok).map(s => ({ r: s.r, c: s.c }))
+      })).filter(x => x.s.length);
+      if (!f.length) {
+        if (!confirm("Nenhuma série marcada. Encerrar sem salvar?")) return;
+      } else {
+        hist.push({ id: Date.now(), d: hoje(), nome: ses.nome, min: Math.max(1, Math.round((Date.now() - ses.ini) / 60000)), exs: f });
+        S("hist", hist);
+        confete();
+      }
+      ses = null;
+      S("ses", null);
+      render();
+    },
+    cancela() {
+      if (confirm("Cancelar este treino?")) {
+        ses = null;
+        S("ses", null);
+        render();
+      }
+    },
+    salvaCfg() {
+      cfg.anim = $("cfgAnim") ? $("cfgAnim").value : "0.72";
+      cfg.dens = $("cfgDens") ? $("cfgDens").value : "normal";
+      cfg.rest = parseInt($("cfgRest") ? $("cfgRest").value : "60", 10) || 60;
+      cfg.nome = $("cfgNome") ? $("cfgNome").value.trim() : "";
+      cfg.fraseCustom = $("cfgFrase") ? $("cfgFrase").value.trim() : "";
+      S("appCfg", cfg);
+      applyCfg();
+      const btn = document.querySelector('[data-act="salvaCfg"]');
+      if (btn) {
+        btn.textContent = "Preferências salvas! ✓";
+        setTimeout(() => { btn.textContent = "Salvar preferências"; }, 1000);
+      }
+    }
+  };
+
+  if ($("md")) {
+    $("md").addEventListener("click", e => { if (e.target === $("md")) fecha(); });
+  }
+
+  document.addEventListener("click", e => {
+    const fotoAlvo = e.target.closest("[data-ver-foto]");
+    if (fotoAlvo) {
+      const f = fotos.find(x => String(x.id) === String(fotoAlvo.dataset.verFoto));
+      if (f) {
+        modal(`<h3>📸 ${esc(f.dh)}</h3>
+          ${f.nota ? `<div class="mu" style="margin-bottom:10px">${esc(f.nota)}</div>` : ""}
+          <img src="${f.img}" alt="Foto de evolução" style="width:100%;max-height:62vh;object-fit:contain;border-radius:16px;background:#0d100e;margin-bottom:12px">
+          <button class="sec" data-act="fecharModal">Fechar</button>`);
+        return;
+      }
+    }
+
+    const t = e.target.closest("button");
+    if (!t) return;
+    const D = t.dataset;
+
+    if (D.act === "fecharModal") return fecha();
+    if (D.act && typeof A[D.act] === "function") return A[D.act]();
+    if (D.agua) return addAgua(parseFloat(D.agua));
+
+    if (D.aba) {
+      document.querySelectorAll(".aba").forEach(x => x.classList.remove("on"));
+      const sec = $("a-" + D.aba);
+      if (sec) sec.classList.add("on");
+      document.querySelectorAll("nav button").forEach(x => x.classList.remove("on"));
+      t.classList.add("on");
+      topo();
+      return;
+    }
+
+    if (D.setTheme) {
+      cfg.theme = D.setTheme;
+      S("appCfg", cfg);
+      applyCfg();
+      rSwatches();
+      return;
+    }
+
+    if (D.toggleGuide) {
+      const gi = t.closest(".guide-item");
+      if (gi) gi.classList.toggle("open");
+      return;
+    }
+
+    if (D.del) {
+      const [k, rawId] = D.del.split(":");
+      const map = { refs, agua, pesos, tres, hist, treinos: trs, notasEvolucao: notas, fotosEvolucao: fotos };
+      const a = map[k];
+      if (!a) return;
+      const j = a.findIndex(x => String(x.id) === String(rawId));
+      if (j > -1) a.splice(j, 1);
+      S(k, a);
+      return render();
+    }
+
+    if (D.delEx) {
+      const j = exC.findIndex(x => String(x.id) === String(D.delEx));
+      if (j > -1) { exC.splice(j, 1); S("exC", exC); rExLib(); }
+      return;
+    }
+
+    if (D.temaIni) {
+      const tmItem = temaById(D.temaIni);
+      if (!tmItem) return;
+      ses = { nome: tmItem.nome, ini: Date.now(), exs: tmItem.exs.map(novoEx) };
+      S("ses", ses);
+      fecha();
+      render();
+      topo();
+      return;
+    }
+
+    if (D.temaEdit) {
+      const tmItem = temaById(D.temaEdit);
+      if (!tmItem) return;
+      abrirBuilderTreino(tmItem.nome, tmItem.exs);
+      return;
+    }
+
+    if (D.temaSalva) {
+      const tmItem = temaById(D.temaSalva);
+      if (!tmItem) return;
+      trs.push({ id: Date.now(), nome: tmItem.nome, exs: tmItem.exs.slice() });
+      S("treinos", trs);
+      render();
+      t.textContent = "Salvo ✓";
+      setTimeout(() => render(), 850);
+      return;
+    }
+
+    if (D.exSalvar) {
+      const ex = exById(D.exSalvar);
+      modal(`<h3>Adicionar "${esc(ex.n)}" em qual treino?</h3>` +
+        (trs.length ? trs.map(tr => `<button class="sec" style="margin-bottom:8px;text-align:left" data-add-to-tr="${esc(tr.id)}:${esc(ex.id)}">${esc(tr.nome)} <small style="display:inline">(${(tr.exs || []).length} exs)</small></button>`).join("") : vz("Nenhum treino salvo ainda.")) +
+        `<button data-act="novoT">+ Criar novo treino</button>`);
+      return;
+    }
+
+    if (D.addToTr) {
+      const [trId, exId] = D.addToTr.split(":");
+      const tr = trs.find(x => String(x.id) === String(trId));
+      if (tr) {
+        tr.exs = tr.exs || [];
+        tr.exs.push(exId);
+        S("treinos", trs);
+        fecha();
+        render();
+      }
+      return;
+    }
+
+    if (D.ini !== undefined) {
+      const tr = trs.find(x => String(x.id) === String(D.ini));
+      ses = { nome: tr ? tr.nome : "Treino livre", ini: Date.now(), exs: tr ? (tr.exs || []).map(novoEx) : [] };
+      S("ses", ses);
+      fecha();
+      return render();
+    }
+
+    if (D.pick) return addSes(D.pick);
+    if (D.ex) return addSes(D.ex);
+    if (D.tf) { temaFiltro = D.tf; return rTemas(); }
+    if (D.f) { filtro = D.f; return rExLib(); }
+
+    if (D.ok) {
+      const [i, j] = D.ok.split(":");
+      const s = ses && ses.exs && ses.exs[i] && ses.exs[i].s && ses.exs[i].s[j];
+      if (!s) return;
+      s.ok = s.ok ? 0 : 1;
+      S("ses", ses);
+      t.classList.toggle("feito", !!s.ok);
+      if (s.ok) descanso(cfg.rest || 60);
+      return;
+    }
+
+    if (D.add) {
+      const a = ses && ses.exs && ses.exs[D.add] && ses.exs[D.add].s;
+      if (!a) return;
+      const u = a[a.length - 1] || { r: 12, c: 0 };
+      a.push({ r: u.r, c: u.c, ok: 0 });
+      S("ses", ses);
+      return render();
+    }
+
+    if (D.rmx !== undefined) {
+      if (ses && ses.exs) {
+        ses.exs.splice(Number(D.rmx), 1);
+        S("ses", ses);
+        return render();
+      }
+    }
+  });
+
+  document.addEventListener("change", e => {
+    const D = e.target.dataset;
+    if (D && D.k && ses && ses.exs && ses.exs[D.i] && ses.exs[D.i].s && ses.exs[D.i].s[D.j]) {
+      ses.exs[D.i].s[D.j][D.k] = parseFloat(e.target.value) || 0;
+      S("ses", ses);
+    }
+    if (e.target.id === "cfgAnim" || e.target.id === "cfgDens" || e.target.id === "cfgRest") {
+      cfg.anim = $("cfgAnim").value;
+      cfg.dens = $("cfgDens").value;
+      cfg.rest = parseInt($("cfgRest").value, 10) || 60;
+      S("appCfg", cfg);
+      applyCfg();
+    }
+  });
+
+  if ($("buscaEx")) {
+    $("buscaEx").addEventListener("input", e => { buscaTexto = e.target.value; rExLib(); });
+  }
+
+  applyCfg();
+  rGuias();
+  render();
+
+  try {
+    const mf = $("mf");
+    if (mf && window.Blob && window.URL) {
+      const sv = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#0b0d0c"/><circle cx="256" cy="256" r="150" fill="none" stroke="#a855f7" stroke-width="36"/><path d="M190 262l50 50 90-110" fill="none" stroke="#a855f7" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const ic = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(sv);
+      const p = location.pathname || "/";
+      mf.href = URL.createObjectURL(new Blob([JSON.stringify({
+        name: "Meu Controle",
+        short_name: "Controle",
+        start_url: p,
+        scope: p.slice(0, p.lastIndexOf("/") + 1),
+        display: "standalone",
+        background_color: "#0b0d0c",
+        theme_color: "#0b0d0c",
+        icons: [{ src: ic, sizes: "512x512", type: "image/svg+xml", purpose: "any" }]
+      })], { type: "application/manifest+json" }));
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
